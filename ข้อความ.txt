@@ -1,0 +1,502 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Search, 
+  CheckCircle, 
+  AlertCircle, 
+  BookOpen, 
+  BarChart3, 
+  Layers, 
+  Globe, 
+  Zap, 
+  ShieldCheck,
+  ChevronRight,
+  Menu,
+  X,
+  Play
+} from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('home');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [demoInput, setDemoInput] = useState("He is winning the race.");
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [showResult, setShowResult] = useState(false);
+
+  // Scroll to top on tab change
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeTab]);
+
+  const handleAnalyze = () => {
+    setIsAnalyzing(true);
+    setTimeout(() => {
+      setIsAnalyzing(false);
+      setShowResult(true);
+    }, 1500);
+  };
+
+  // Components
+  const Navbar = () => (
+    <nav className="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-pink-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-20 items-center">
+          <div className="flex items-center gap-2 cursor-pointer" onClick={() => setActiveTab('home')}>
+            <div className="w-10 h-10 bg-gradient-to-tr from-pink-400 to-rose-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-pink-200">
+              <Layers size={24} />
+            </div>
+            <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-rose-700">
+              SemanTech
+            </span>
+          </div>
+          
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center space-x-8">
+            {['home', 'theory', 'pricing', 'about'].map((item) => (
+              <button 
+                key={item}
+                onClick={() => setActiveTab(item)}
+                className={`capitalize font-medium transition-colors ${activeTab === item ? 'text-pink-600' : 'text-slate-600 hover:text-pink-400'}`}
+              >
+                {item}
+              </button>
+            ))}
+            <button className="bg-gradient-to-r from-pink-400 to-rose-500 text-white px-6 py-2.5 rounded-full font-semibold shadow-md shadow-pink-100 hover:shadow-lg transition-all hover:-translate-y-0.5">
+              Login
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden">
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              {isMenuOpen ? <X size={28} className="text-pink-600" /> : <Menu size={28} className="text-pink-600" />}
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      {/* Mobile Nav Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden bg-white border-b border-pink-100 p-4 space-y-4 shadow-xl">
+          {['home', 'theory', 'pricing', 'about'].map((item) => (
+            <button 
+              key={item}
+              onClick={() => { setActiveTab(item); setIsMenuOpen(false); }}
+              className="block w-full text-left px-4 py-2 text-slate-700 font-medium capitalize hover:bg-pink-50 rounded-lg transition-colors"
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      )}
+    </nav>
+  );
+
+  const Home = () => (
+    <div className="pt-20">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden py-20 px-4">
+        {/* Pink Animated Background Blobs */}
+        <div className="absolute top-0 -left-4 w-80 h-80 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-blob"></div>
+        <div className="absolute top-10 -right-4 w-80 h-80 bg-rose-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div className="absolute -bottom-12 left-40 w-80 h-80 bg-fuchsia-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+
+        <div className="max-w-5xl mx-auto text-center relative z-10">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-pink-700 text-sm font-semibold mb-6">
+            <Zap size={16} />
+            <span>Redefining Semantic Clarity</span>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 mb-6 leading-tight">
+            Perfect Your Writing with <br />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-pink-400 via-rose-500 to-pink-600">
+              Semantic Intelligence.
+            </span>
+          </h1>
+          <p className="text-lg text-slate-600 mb-10 max-w-2xl mx-auto">
+            The world's first AI dedicated to Aspectual Classes. Refine your academic English using the power of Vendler’s Theory.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
+            <button className="bg-gradient-to-r from-pink-500 to-rose-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:brightness-110 transition-all shadow-xl shadow-pink-200">
+              Start Free Analysis
+            </button>
+            <button className="flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-pink-200 text-pink-700 font-bold text-lg hover:bg-pink-50 transition-all">
+              <Play size={20} fill="currentColor" /> Watch Demo
+            </button>
+          </div>
+
+          {/* Mockup Editor */}
+          <div className="bg-white rounded-2xl shadow-2xl border border-pink-100 overflow-hidden text-left max-w-4xl mx-auto">
+            <div className="bg-pink-50/50 px-6 py-3 border-b border-pink-100 flex items-center justify-between">
+              <div className="flex gap-2">
+                <div className="w-3 h-3 rounded-full bg-pink-400"></div>
+                <div className="w-3 h-3 rounded-full bg-rose-300"></div>
+                <div className="w-3 h-3 rounded-full bg-slate-200"></div>
+              </div>
+              <div className="text-[10px] font-mono text-pink-400 font-bold uppercase tracking-widest">SemanTech AI Engine v2.5</div>
+            </div>
+            <div className="flex flex-col md:flex-row h-[450px]">
+              {/* Left: Input */}
+              <div className="flex-1 p-8 border-r border-pink-50 flex flex-col">
+                <h3 className="text-sm font-semibold text-pink-400 mb-4 uppercase tracking-wider">Document Workspace</h3>
+                <textarea 
+                  className="flex-1 outline-none text-xl text-slate-800 resize-none bg-transparent font-serif leading-relaxed"
+                  value={demoInput}
+                  onChange={(e) => setDemoInput(e.target.value)}
+                  placeholder="Type your sentence here..."
+                />
+                <button 
+                  onClick={handleAnalyze}
+                  disabled={isAnalyzing}
+                  className="mt-4 bg-gradient-to-r from-pink-500 to-rose-600 text-white py-3 rounded-xl font-bold shadow-lg shadow-pink-100 disabled:opacity-50 transition-all"
+                >
+                  {isAnalyzing ? "Scanning Semantics..." : "Run Analysis"}
+                </button>
+              </div>
+
+              {/* Right: Analysis Panel */}
+              <div className="w-full md:w-[350px] bg-pink-50/20 p-6 overflow-y-auto">
+                {!showResult && !isAnalyzing && (
+                  <div className="h-full flex flex-col items-center justify-center text-center text-pink-200 space-y-3">
+                    <Search size={40} />
+                    <p className="text-sm font-medium">Click Analyze to start</p>
+                  </div>
+                )}
+
+                {isAnalyzing && (
+                  <div className="space-y-4">
+                    {[1, 2, 3].map(i => (
+                      <div key={i} className="h-20 bg-pink-100/50 rounded-lg animate-pulse"></div>
+                    ))}
+                  </div>
+                )}
+
+                {showResult && !isAnalyzing && (
+                  <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
+                    <div className="bg-white p-4 rounded-xl border-l-4 border-rose-500 shadow-sm shadow-pink-100">
+                      <div className="flex items-start gap-2 mb-2">
+                        <AlertCircle className="text-rose-500 shrink-0" size={18} />
+                        <span className="font-bold text-slate-800 text-sm">Semantic Error Found</span>
+                      </div>
+                      <p className="text-xs text-slate-600 mb-3">
+                        <span className="font-semibold text-rose-600">"Win"</span> is an <span className="font-semibold text-pink-600">Achievement</span>. It is a punctual event. You cannot be "winning" as a continuous state.
+                      </p>
+                      <div className="p-2 bg-pink-50 rounded text-xs border border-pink-100">
+                        <span className="text-pink-400 font-bold uppercase text-[9px]">Suggested Fix:</span> <br />
+                        <span className="font-bold text-slate-800">"He is about to win the race."</span>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-4 rounded-xl shadow-sm border border-pink-100">
+                      <span className="text-[10px] font-bold text-rose-500 uppercase tracking-widest">Vendler Timeline Visualization</span>
+                      <div className="mt-4 relative h-12 flex items-center">
+                        <div className="absolute w-full h-1 bg-pink-100 rounded-full"></div>
+                        <div className="absolute left-0 w-2 h-2 rounded-full bg-pink-200"></div>
+                        <div className="absolute right-0 w-5 h-5 rounded-full bg-rose-500 border-4 border-white shadow-md ring-4 ring-pink-50"></div>
+                        <div className="absolute right-0 -top-4 text-[9px] font-bold text-rose-600 uppercase">Culmination Point</div>
+                      </div>
+                      <p className="mt-2 text-[10px] text-pink-300 text-center italic">Verb: Win (Achievement Class)</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Section */}
+      <section className="py-16 bg-white border-y border-pink-50">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <p className="text-[10px] font-bold text-pink-300 uppercase tracking-[0.3em] mb-10">Trusted Academic Partners</p>
+          <div className="flex flex-wrap justify-center items-center gap-16 opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
+            <div className="text-2xl font-serif font-bold text-slate-900">OXFORD</div>
+            <div className="text-2xl font-sans font-extrabold text-slate-900 tracking-tighter">Stanford</div>
+            <div className="text-2xl font-serif font-bold text-slate-900 italic underline decoration-pink-300">MIT</div>
+            <div className="text-2xl font-sans font-bold text-slate-900">HARVARD</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Grid */}
+      <section className="py-24 px-4 bg-pink-50/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl font-bold text-slate-900 mb-4">Why Researchers Choose SemanTech</h2>
+            <p className="text-slate-500 max-w-2xl mx-auto">Focusing on the subtle logic of time and action that common checkers miss.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-white p-10 rounded-3xl shadow-sm border border-pink-100 hover:shadow-xl hover:shadow-pink-100 transition-all group">
+              <div className="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center text-pink-600 mb-6 group-hover:scale-110 transition-transform">
+                <ShieldCheck size={32} />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-4">Semantic Accuracy</h3>
+              <p className="text-slate-500 leading-relaxed">
+                Differentiate between "States" and "Activities" with 99.8% precision based on corpus linguistics.
+              </p>
+            </div>
+            <div className="bg-white p-10 rounded-3xl shadow-sm border border-pink-100 hover:shadow-xl hover:shadow-pink-100 transition-all group">
+              <div className="w-14 h-14 bg-rose-100 rounded-2xl flex items-center justify-center text-rose-500 mb-6 group-hover:scale-110 transition-transform">
+                <BarChart3 size={32} />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-4">Aspectual Mapping</h3>
+              <p className="text-slate-500 leading-relaxed">
+                Map every sentence on the Vendler Timeline to ensure logical consistency in your research papers.
+              </p>
+            </div>
+            <div className="bg-white p-10 rounded-3xl shadow-sm border border-pink-100 hover:shadow-xl hover:shadow-pink-100 transition-all group">
+              <div className="w-14 h-14 bg-fuchsia-100 rounded-2xl flex items-center justify-center text-fuchsia-500 mb-6 group-hover:scale-110 transition-transform">
+                <Globe size={32} />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-4">Context Awareness</h3>
+              <p className="text-slate-500 leading-relaxed">
+                Our AI understands if "having" means possession or consumption, adjusting its feedback accordingly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+
+  const TheoryPage = () => (
+    <div className="pt-32 pb-24 px-4 bg-white">
+      <div className="max-w-4xl mx-auto">
+        <div className="inline-block px-4 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold uppercase mb-4 tracking-widest">Scientific Framework</div>
+        <h1 className="text-4xl font-extrabold text-slate-900 mb-8 flex items-center gap-4">
+          <BookOpen size={40} className="text-rose-500" />
+          The Science of Semantics
+        </h1>
+        
+        <div className="prose prose-pink max-w-none">
+          <p className="text-xl text-slate-600 leading-relaxed mb-12 border-l-4 border-pink-200 pl-6">
+            Linguistic <strong>Aspect</strong> describes the internal temporal constituency of a situation. SemanTech utilizes <strong>Zeno Vendler’s (1967)</strong> groundbreaking classification to analyze English predicates.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div className="bg-gradient-to-br from-pink-50 to-white p-8 rounded-3xl border border-pink-100 shadow-sm">
+              <div className="w-10 h-10 bg-pink-500 rounded-lg flex items-center justify-center text-white mb-4">
+                <Zap size={20} />
+              </div>
+              <h3 className="font-bold text-slate-900 text-xl mb-2">Telicity</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">Determines if an event has a natural climax or endpoint (e.g., "running" is atelic, but "running a race" is telic).</p>
+            </div>
+            <div className="bg-gradient-to-br from-rose-50 to-white p-8 rounded-3xl border border-rose-100 shadow-sm">
+              <div className="w-10 h-10 bg-rose-500 rounded-lg flex items-center justify-center text-white mb-4">
+                <Search size={20} />
+              </div>
+              <h3 className="font-bold text-slate-900 text-xl mb-2">Duration</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">Distinguishes between events that take time (durative) and those that occur instantly (punctual).</p>
+            </div>
+          </div>
+
+          <h2 className="text-2xl font-bold text-slate-800 mb-6">The Semantic Matrix</h2>
+          <div className="bg-white border border-pink-100 rounded-2xl overflow-hidden mb-16 shadow-xl shadow-pink-50/50">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th className="p-5">Class</th>
+                  <th className="p-5">Static</th>
+                  <th className="p-5">Telic</th>
+                  <th className="p-5">Example</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-pink-50">
+                <tr>
+                  <td className="p-5 font-bold text-pink-600">State</td>
+                  <td className="p-5 text-slate-400">Yes</td>
+                  <td className="p-5 text-slate-400">No</td>
+                  <td className="p-5 font-serif">Know, Have, Love</td>
+                </tr>
+                <tr className="bg-pink-50/10">
+                  <td className="p-5 font-bold text-rose-500">Activity</td>
+                  <td className="p-5 text-slate-400">No</td>
+                  <td className="p-5 text-slate-400">No</td>
+                  <td className="p-5 font-serif">Run, Walk, Study</td>
+                </tr>
+                <tr>
+                  <td className="p-5 font-bold text-fuchsia-600">Accomplishment</td>
+                  <td className="p-5 text-slate-400">No</td>
+                  <td className="p-5 text-rose-500 font-bold">Yes</td>
+                  <td className="p-5 font-serif">Build, Write a book</td>
+                </tr>
+                <tr className="bg-rose-50/10">
+                  <td className="p-5 font-bold text-amber-600">Achievement</td>
+                  <td className="p-5 text-slate-400">No</td>
+                  <td className="p-5 text-rose-500 font-bold">Yes</td>
+                  <td className="p-5 font-serif">Win, Find, Arrive</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const PricingPage = () => (
+    <div className="pt-32 pb-24 px-4 bg-pink-50/20">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h1 className="text-4xl font-extrabold text-slate-900 mb-4">Invest in Your Writing</h1>
+          <p className="text-slate-500">Tailored plans for every stage of your academic journey.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+          {/* Free */}
+          <div className="bg-white p-10 rounded-[2.5rem] border border-pink-100 shadow-sm hover:shadow-lg transition-all">
+            <h3 className="text-lg font-bold text-slate-400 mb-4 uppercase tracking-widest">Student</h3>
+            <div className="flex items-baseline gap-1 mb-8">
+              <span className="text-5xl font-extrabold text-slate-900">$0</span>
+              <span className="text-slate-400 font-medium">/mo</span>
+            </div>
+            <ul className="space-y-4 mb-10">
+              {['Basic Analysis', '10 Daily Checks', 'Web Interface'].map(item => (
+                <li key={item} className="flex items-center gap-3 text-slate-500 text-sm">
+                  <CheckCircle size={16} className="text-pink-400" /> {item}
+                </li>
+              ))}
+            </ul>
+            <button className="w-full py-4 rounded-2xl border-2 border-pink-100 font-bold text-pink-600 hover:bg-pink-50 transition-all">Get Started</button>
+          </div>
+
+          {/* Premium */}
+          <div className="bg-slate-900 p-12 rounded-[2.5rem] shadow-2xl shadow-pink-200 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-pink-500 opacity-20 blur-3xl"></div>
+            <h3 className="text-lg font-bold text-pink-400 mb-4 uppercase tracking-widest">Researcher</h3>
+            <div className="flex items-baseline gap-1 mb-8">
+              <span className="text-5xl font-extrabold text-white">$19</span>
+              <span className="text-slate-500 font-medium">/mo</span>
+            </div>
+            <ul className="space-y-4 mb-10">
+              {['Unlimited Analysis', 'Word/Docs Integration', 'Advanced Vendler Reports', 'Corpus Comparison'].map(item => (
+                <li key={item} className="flex items-center gap-3 text-slate-300 text-sm">
+                  <CheckCircle size={16} className="text-pink-500" /> {item}
+                </li>
+              ))}
+            </ul>
+            <button className="w-full py-4 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-500 text-white font-bold shadow-xl shadow-pink-900/20 hover:scale-[1.02] transition-all">Go Premium</button>
+          </div>
+
+          {/* Enterprise */}
+          <div className="bg-white p-10 rounded-[2.5rem] border border-pink-100 shadow-sm hover:shadow-lg transition-all">
+            <h3 className="text-lg font-bold text-slate-400 mb-4 uppercase tracking-widest">University</h3>
+            <div className="flex items-baseline gap-1 mb-8">
+              <span className="text-4xl font-extrabold text-slate-900">Custom</span>
+            </div>
+            <ul className="space-y-4 mb-10">
+              {['Campus-wide Access', 'SSO Integration', 'API Support', 'Dedicated Training'].map(item => (
+                <li key={item} className="flex items-center gap-3 text-slate-500 text-sm">
+                  <CheckCircle size={16} className="text-pink-400" /> {item}
+                </li>
+              ))}
+            </ul>
+            <button className="w-full py-4 rounded-2xl border-2 border-pink-100 font-bold text-pink-600 hover:bg-pink-50 transition-all">Talk to Sales</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const AboutPage = () => (
+    <div className="pt-32 pb-24 px-4 bg-white text-center">
+      <div className="max-w-3xl mx-auto">
+        <div className="w-20 h-20 bg-pink-100 rounded-3xl flex items-center justify-center text-pink-600 mx-auto mb-8 shadow-inner">
+          <Layers size={40} />
+        </div>
+        <h1 className="text-5xl font-extrabold text-slate-900 mb-6">Empowering Precision.</h1>
+        <p className="text-xl text-slate-500 leading-relaxed">
+          Founded in 2024, SemanTech is at the intersection of computational linguistics and AI. Our goal is to provide non-native scholars with the same semantic intuition as native experts.
+        </p>
+        <div className="grid grid-cols-2 gap-8 mt-16">
+          <div className="p-8 rounded-3xl bg-pink-50/50 border border-pink-100">
+            <div className="text-3xl font-bold text-pink-600 mb-2">10M+</div>
+            <div className="text-slate-500 font-medium">Verbs Analyzed</div>
+          </div>
+          <div className="p-8 rounded-3xl bg-rose-50/50 border border-rose-100">
+            <div className="text-3xl font-bold text-rose-600 mb-2">500+</div>
+            <div className="text-slate-500 font-medium">Research Centers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const Footer = () => (
+    <footer className="bg-slate-900 text-slate-500 py-16 px-4">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+          <div className="col-span-1 md:col-span-2">
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-8 h-8 bg-pink-500 rounded-lg flex items-center justify-center text-white">
+                <Layers size={18} />
+              </div>
+              <span className="text-xl font-bold text-white">SemanTech</span>
+            </div>
+            <p className="max-w-xs leading-relaxed">Advancing academic writing through deep semantic analysis of the English language.</p>
+          </div>
+          <div>
+            <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Resources</h4>
+            <ul className="space-y-4 text-sm">
+              <li className="hover:text-pink-400 cursor-pointer transition-colors">Documentation</li>
+              <li className="hover:text-pink-400 cursor-pointer transition-colors">API Reference</li>
+              <li className="hover:text-pink-400 cursor-pointer transition-colors">Community</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Legal</h4>
+            <ul className="space-y-4 text-sm">
+              <li className="hover:text-pink-400 cursor-pointer transition-colors">Privacy Policy</li>
+              <li className="hover:text-pink-400 cursor-pointer transition-colors">Terms of Service</li>
+              <li className="hover:text-pink-400 cursor-pointer transition-colors">Compliance</li>
+            </ul>
+          </div>
+        </div>
+        <div className="pt-8 border-t border-slate-800 text-[10px] flex flex-col md:flex-row justify-between items-center gap-4">
+          <p>© 2026 SEMANTECH AI. ALL RIGHTS RESERVED.</p>
+          <div className="flex gap-6 uppercase tracking-widest">
+            <span className="hover:text-white cursor-pointer transition-colors">Twitter</span>
+            <span className="hover:text-white cursor-pointer transition-colors">LinkedIn</span>
+            <span className="hover:text-white cursor-pointer transition-colors">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+
+  return (
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-pink-100 selection:text-pink-700">
+      <Navbar />
+      
+      <main className="animate-in fade-in duration-700">
+        {activeTab === 'home' && <Home />}
+        {activeTab === 'theory' && <TheoryPage />}
+        {activeTab === 'pricing' && <PricingPage />}
+        {activeTab === 'about' && <AboutPage />}
+      </main>
+
+      <Footer />
+
+      {/* Global CSS for animations */}
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(40px, -60px) scale(1.1); }
+          66% { transform: translate(-30px, 30px) scale(0.8); }
+          100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+          animation: blob 8s infinite cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+      `}} />
+    </div>
+  );
+};
+
+export default App;
+
